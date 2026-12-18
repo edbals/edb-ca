@@ -64,10 +64,23 @@ export const credentialSections: readonly CredentialSection[] = [
     label: 'Experience',
     entries: [
       {
+        role: 'Junior Analyst',
+        organisation: 'Sauder Investment Group',
+        descriptor: 'Vancouver, BC',
+        period: 'November 2026 - Present',
+      },
+      {
+        role: 'President',
+        organisation: acresResearch.name,
+        descriptor: 'Jakarta, Indonesia',
+        period: 'December 2026 - Present',
+        href: acresResearch.href,
+      },
+      {
         role: 'Director of Research II',
         organisation: acresResearch.name,
         descriptor: 'Jakarta, Indonesia',
-        period: 'June 2024 - Present',
+        period: 'June 2024 - December 2026',
         href: acresResearch.href,
       },
       {
@@ -125,7 +138,6 @@ export const credentialSections: readonly CredentialSection[] = [
     collapsed: true,
     label: 'Certifications',
     entries: [
-      { role: 'Financial Modeling & Valuation Analyst', result: 'In progress' },
       { role: 'Wharton Introduction to Corporate Finance', result: 'In progress' },
       { role: 'Bloomberg Market Concepts' },
       { role: 'Bloomberg Finance Fundamentals' },
