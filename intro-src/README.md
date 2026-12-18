@@ -34,6 +34,37 @@ Frames land in `intro-src/build/`, which git ignores.
 changes** (tab strip, command line, news band, status bar). The videos end on a
 screenshot of it.
 
+## Real-footage cut (what ships now)
+
+The videos in `public/intro/` are a real-looking camera clip generated with
+Seedance, with the terminal page composited on its left monitor. The Blender
+scene above is the alternative source and still works.
+
+The clip itself is not committed (it is a 5 MB mp4). Keep the original; the
+prompt that produced it was a night-time dual-monitor trading desk, slow push-in
+ending square-on to the left monitor, left screen near-black with no text.
+
+```bash
+mkdir -p /tmp/clip && ffmpeg -i CLIP.mp4 -an /tmp/clip/%03d.png
+python3 intro-src/screens.py
+python3 intro-src/footage/compose.py /tmp/clip intro-src/build/screens/left-desk.png intro-src/build/screens/end-desk.png intro-src/build/frames/real
+python3 intro-src/encode.py --cut desk --frames intro-src/build/frames/real --kb 520 430
+```
+
+The phone cut uses a 9:16 crop of the same clip until a native vertical take
+exists:
+
+```bash
+python3 intro-src/footage/compose.py /tmp/clip intro-src/build/screens/left-desk-portrait.png intro-src/build/screens/end-desk-portrait.png intro-src/build/frames/real-portrait --size 600 1298 --view 360 0 499.2 1080 --column 0.2597
+python3 intro-src/encode.py --cut desk-portrait --frames intro-src/build/frames/real-portrait --kb 400 310
+```
+
+`footage/quads.json` holds the left monitor's corners in the clip's frames,
+read by eye, so a new clip needs new numbers (and the `ZOOM_FROM`/`FADE_*`
+timing in `compose.py` may want a nudge). The compositor squares the screen up
+to the frame over the last second while the page fades in, erases the clip's
+garbled bezel logo, and ends on the page screenshot itself.
+
 ## Files
 
 | File | What it holds |
@@ -43,6 +74,8 @@ screenshot of it.
 | `layout.py` | Sizes, camera positions, move timing, background lights |
 | `scene.py` | Camera, lights, render settings; the Blender entry point |
 | `models.py`, `materials.py` | The objects and their surfaces |
+| `footage/compose.py` | Composites the page onto a real clip and pushes in to it |
+| `footage/quads.json` | The monitor's corners in the clip's frames |
 | `encode.py` | Assembles frames into the videos and posters |
 | `desk.blend` | The landscape scene with textures packed (about 650 KB), for opening in Blender |
 
